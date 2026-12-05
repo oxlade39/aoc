@@ -16,7 +16,7 @@ fn main() {
     println!("part2: {}", part2(input));
     println!(
         "{:.2}ms",
-        (now.elapsed().subsec_nanos() as f32) / 1_000_000 as f32
+        (now.elapsed().subsec_nanos() as f32) / 1_000_000_f32
     );
 }
 
@@ -73,17 +73,15 @@ impl PageOrdering {
     fn sorted(&self, pages: &Vec<i64>) -> Vec<i64> {
         let mut copy = pages.clone();
         copy.sort_by(|l, r| {
-            if let Some(mapping) = self.befores.get(r) {
-                if mapping.contains(l) {
+            if let Some(mapping) = self.befores.get(r)
+                && mapping.contains(l) {
                     return Ordering::Less;
                 }
-            }
-            if let Some(mapping) = self.afters.get(r) {
-                if mapping.contains(l) {
+            if let Some(mapping) = self.afters.get(r)
+                && mapping.contains(l) {
                     return Ordering::Greater;
                 }
-            }
-            return Ordering::Equal;
+            Ordering::Equal
         });
         copy
     }

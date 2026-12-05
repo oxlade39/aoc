@@ -55,8 +55,8 @@ fn find_result_n(txt: &str, n: i32) -> i64 {
 
     let offset = (target - cycle_start) % cycle_length;
 
-    let result = items[((cycle_start - 1) as usize) + offset as usize];
-    result
+    
+    items[((cycle_start - 1) as usize) + offset as usize]
 }
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -107,7 +107,7 @@ impl fmt::Display for Dish {
         for row in 0..height {
             let y = height - row - 1;
             for x in 0..width {
-                let p: Point = (x as i64, y as i64).into();
+                let p: Point = (x, y).into();
                 if self.round.contains(&p) {
                     result = result.and_then(|_| f.write_str("O"));
                 } else if self.square.contains(&p) {
@@ -171,7 +171,7 @@ fn tilt(d: Dish, tilt: &Tilt) -> Dish {
                 for row in 0..=d.plane.top_left.y {
                     let y = d.plane.height() - row - 1;
                     let p: Point = (x, y).into();
-                    apply_tilt(&d, &p, &tilt, &mut moved);
+                    apply_tilt(&d, &p, tilt, &mut moved);
                 }
             }
         }
@@ -180,7 +180,7 @@ fn tilt(d: Dish, tilt: &Tilt) -> Dish {
                 for row in 0..=d.plane.top_left.y {
                     let y = d.plane.height() - row - 1;
                     let p: Point = (x, y).into();
-                    apply_tilt(&d, &p, &tilt, &mut moved);
+                    apply_tilt(&d, &p, tilt, &mut moved);
                 }
             }
         }
@@ -189,7 +189,7 @@ fn tilt(d: Dish, tilt: &Tilt) -> Dish {
                 let y = d.plane.height() - row - 1;
                 for x in 0..=d.plane.bottom_right.x {
                     let p: Point = (x, y).into();
-                    apply_tilt(&d, &p, &tilt, &mut moved);
+                    apply_tilt(&d, &p, tilt, &mut moved);
                 }
             }
         }
@@ -198,7 +198,7 @@ fn tilt(d: Dish, tilt: &Tilt) -> Dish {
                 let y = row;
                 for x in 0..=d.plane.bottom_right.x {
                     let p: Point = (x, y).into();
-                    apply_tilt(&d, &p, &tilt, &mut moved);
+                    apply_tilt(&d, &p, tilt, &mut moved);
                 }
             }
         }
@@ -216,7 +216,7 @@ fn tilt(d: Dish, tilt: &Tilt) -> Dish {
 }
 
 fn apply_tilt(d: &Dish, p: &Point, tilt: &Tilt, moved: &mut HashSet<Point>) {
-    if d.round.contains(&p) {
+    if d.round.contains(p) {
         let mut previous = p.clone();
         loop {
             let moved_up = previous.transform(&tilt.into());

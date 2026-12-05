@@ -10,7 +10,7 @@ fn main() {
 fn part1() {
     let input = include_str!("input.txt");
 
-    let snp: SnailFishPair = input.lines().nth(0).unwrap().parse().unwrap();
+    let snp: SnailFishPair = input.lines().next().unwrap().parse().unwrap();
     let mut accum: Vec<(i8, Item)> = Vec::new();
     flatten(&snp, &mut accum, 0);
 
@@ -194,7 +194,7 @@ fn step(items: &Vec<(i8, Item)>) -> Vec<(i8, Item)> {
 }
 
 fn explode_all(items: &Vec<(i8, Item)>) -> Vec<(i8, Item)> {
-    let result = explode(&items);
+    let result = explode(items);
     if result.len() == items.len() {
         result
     } else {

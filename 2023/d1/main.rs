@@ -16,7 +16,7 @@ fn part1(txt: &str) -> i32 {
     txt.lines()
         .map(|l| {
             l.chars()
-                .filter(|c| c.to_digit(RADIX).is_some())
+                .filter(|c| c.is_digit(RADIX))
                 .collect_vec()
         })
         .map(|l| {

@@ -61,7 +61,7 @@ fn part2(txt: &str) -> u64 {
         let replaced = replaced.replace(")", "");
         let parts: Vec<_> = replaced.split(", ").collect();
         map.insert(key.to_owned(), (parts[0].to_owned(), parts[1].to_owned()));
-        if key.chars().last().unwrap() == 'A' {
+        if key.ends_with('A') {
             start_nodes.push(key);
         }
     }
@@ -82,7 +82,7 @@ fn part2(txt: &str) -> u64 {
             };
             my_steps += 1;
 
-            if current_location.chars().last().unwrap() == 'Z' {
+            if current_location.ends_with('Z') {
                 steps.push(my_steps);
                 break;
             }

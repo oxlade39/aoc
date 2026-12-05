@@ -73,7 +73,7 @@ fn count(
 fn count_between(left: String, right: String, connections: &HashMap<String, Vec<String>>) -> i64 {
     let mut fft_to_dac = HashMap::new();
     fft_to_dac.insert(right, 1);
-    count(left, &connections, &mut fft_to_dac)
+    count(left, connections, &mut fft_to_dac)
 }
 
 #[cfg(test)]

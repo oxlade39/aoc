@@ -91,11 +91,10 @@ impl Game {
 impl Bag {
     fn possible(&self, draw: &Draw) -> bool {
         for (k, v) in &draw.cubes {
-            if let Some(count) = self.cubes.get(k) {
-                if *v > *count {
+            if let Some(count) = self.cubes.get(k)
+                && *v > *count {
                     return false;
                 }
-            }
         }
         true
     }

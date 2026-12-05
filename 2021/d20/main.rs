@@ -15,14 +15,14 @@ fn part1() {
     let input_image = InputImage::new(input.lines().skip(2).collect());
 
     let mut n = next(&input_image, &image_enhancement_algo);
-    println!("");
+    println!();
     println!("{:?}", n);
-    println!("");
+    println!();
     n = next(&n, &image_enhancement_algo);
 
-    println!("");
+    println!();
     println!("{:?}", n);
-    println!("");
+    println!();
 
     println!("{} pixels", n.light_pixels.len());
 }
@@ -33,7 +33,7 @@ fn part2() {
     let image_enhancement_algo = ImageEnhancementBits::new(input.lines().next().unwrap());
     let input_image = InputImage::new(input.lines().skip(2).collect());
 
-    let result = repeat(()).take(50).fold(input_image, |input, _| {
+    let result = std::iter::repeat_n((), 50).fold(input_image, |input, _| {
         next(&input, &image_enhancement_algo)
     });
     println!("Part2 Image:\n{:?}", result);
@@ -70,7 +70,7 @@ fn next(input_image: &InputImage, image_enhancement_algo: &ImageEnhancementBits)
                     y: row - 1,
                 };
                 let next_p = Position { x: col, y: row };
-                let result = input_image.is_light(&p, &image_enhancement_algo);
+                let result = input_image.is_light(&p, image_enhancement_algo);
                 if result {
                     new_input_image.insert(next_p);
                 }
@@ -156,7 +156,7 @@ impl InputImage {
                 }
             }
         }
-        let width = (s.iter().next().map(|line| line.len()).unwrap_or(0) + 4) as i64;
+        let width = (s.first().map(|line| line.len()).unwrap_or(0) + 4) as i64;
         let height = (s.len() + 4) as i64;
         InputImage {
             light_pixels,
@@ -186,17 +186,15 @@ impl Debug for InputImage {
         for i in 0..self.height {
             for j in 0..self.width {
                 let col = if self.light_pixels.contains(&Position {
-                    x: j as i64,
-                    y: i as i64,
+                    x: j,
+                    y: i,
                 }) {
                     "#"
                 } else {
                     "."
                 };
                 result = f.write_str(col);
-                if result.is_err() {
-                    return result;
-                }
+                result?;
             }
             result = f.write_str("\n");
         }

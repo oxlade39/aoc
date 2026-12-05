@@ -67,7 +67,7 @@ impl Stone {
         if self.0 == 0 {
             return Split::Stone(Stone(1));
         }
-        if self.n_digits() % 2 == 0 {
+        if self.n_digits().is_multiple_of(2) {
             let (left, right) = self.split();
             return Split::Pair(left, right);
         }

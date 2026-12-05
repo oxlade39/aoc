@@ -67,8 +67,8 @@ fn calc_x(n: i64, v: i64) -> i64 {
     let modified_n = i64::min(n, v);
     let inc = modified_n * v;
     let sub = ((modified_n - 1) * modified_n) / 2;
-    let result = inc - sub;
-    result
+    
+    inc - sub
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

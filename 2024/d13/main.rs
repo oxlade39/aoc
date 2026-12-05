@@ -88,7 +88,7 @@ impl FromStr for Button {
 
         let (x_part, y_part) = right.split_once(", ").unwrap();
         let (_, r) = x_part.split_once("+").unwrap();
-        let x = r.parse().expect(&format!("{:?}", r));
+        let x = r.parse().unwrap_or_else(|_| panic!("{:?}", r));
         let y = y_part.split_once("+").unwrap().1.parse().unwrap();
 
         Ok(Button { name, x, y })

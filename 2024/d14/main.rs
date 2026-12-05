@@ -42,7 +42,7 @@ fn part2(txt: &str) -> i64 {
     ) -> usize {
         let sim = robots
             .iter()
-            .map(|robot| robot.simulate(seconds, &b))
+            .map(|robot| robot.simulate(seconds, b))
             .collect_vec();
         let placed = b.place(&sim);
         let mut intersection_count = 0;
@@ -181,7 +181,7 @@ fn print_bathroom(b: &Bathroom, r: &Vec<Robot>) {
                 }
             }
         }
-        println!("");
+        println!();
     }
 }
 

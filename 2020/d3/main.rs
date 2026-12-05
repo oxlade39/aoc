@@ -12,7 +12,7 @@ fn main() {
     println!("part2: {}", part2(input));
     println!(
         "{:.2}ms",
-        (now.elapsed().subsec_nanos() as f32) / 1_000_000 as f32
+        (now.elapsed().subsec_nanos() as f32) / 1_000_000_f32
     );
 }
 
@@ -40,7 +40,7 @@ fn sled(row_delta: usize, col_delta: usize, g: &Grid<Square>) -> usize {
         row += row_delta;
         col += col_delta;
 
-        col = col % g.width();
+        col %= g.width();
 
         if row >= g.height() {
             break;

@@ -66,7 +66,7 @@ fn part2(txt: &str) -> i64 {
 }
 
 fn path(g: &Grid<Tile>, guard_position: &GridPosition) -> HashSet<GridPosition> {
-    let mut guard_position = guard_position.clone();
+    let mut guard_position = *guard_position;
     let mut visited: HashSet<GridPosition> = HashSet::from_iter(vec![guard_position]);
     let mut direction = Direction::Up;
 
@@ -93,7 +93,7 @@ fn loops(
     guard_position: &GridPosition,
     g: &Grid<Tile>,
 ) -> bool {
-    let mut guard_position = guard_position.clone();
+    let mut guard_position = *guard_position;
     let mut direction = direction;
     let mut visited = visited.clone();
 

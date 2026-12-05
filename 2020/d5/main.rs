@@ -7,7 +7,7 @@ fn main() {
     println!("part2: {}", part2(input));
     println!(
         "{:.2}ms",
-        (now.elapsed().subsec_nanos() as f32) / 1_000_000 as f32
+        (now.elapsed().subsec_nanos() as f32) / 1_000_000_f32
     );
 }
 
@@ -34,9 +34,7 @@ fn part2(txt: &str) -> usize {
         .difference(&seats_with_tickets)
         .copied()
         .filter(|&candidate| candidate > 0)
-        .filter(|&candidate| seats_with_tickets.contains(&(candidate - 1)))
-        .filter(|&candidate| seats_with_tickets.contains(&(candidate + 1)))
-        .next()
+        .filter(|&candidate| seats_with_tickets.contains(&(candidate - 1))).find(|&candidate| seats_with_tickets.contains(&(candidate + 1)))
         .unwrap()
 }
 

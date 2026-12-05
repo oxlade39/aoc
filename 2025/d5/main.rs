@@ -65,16 +65,16 @@ fn flatten(i: usize, items: &Vec<FreshRange>) -> Vec<FreshRange> {
     let mut subsequent = items[i..].iter();
     let mut result = Vec::with_capacity(items.len());
 
-    while let Some(next) = subsequent.next() {
+    for next in subsequent {
         if let Some(extended) = current.extend(next) {
             current = extended;
         } else {
-            result.push(next.clone());
+            result.push(*next);
         }
     }
     result.push(current);
     for prev in &items[0..i] {
-        result.push(prev.clone());
+        result.push(*prev);
     }
 
     result.reverse();
@@ -107,7 +107,7 @@ impl FreshRange {
     }
 
     fn extend(&self, other: &Self) -> Option<Self> {
-        if let Some(FreshRange(_lower_overlap, _upper_overlap)) = self.overlap(&other) {
+        if let Some(FreshRange(_lower_overlap, _upper_overlap)) = self.overlap(other) {
             Some(FreshRange(self.0.min(other.0), self.1.max(other.1)))
         } else {
             None

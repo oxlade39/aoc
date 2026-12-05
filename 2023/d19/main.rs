@@ -29,7 +29,7 @@ fn part1(txt: &str) -> usize {
         while let Some(next) = workflow.rules.iter().find_map(|r| rating.apply(r)) {
             match next {
                 Target::Workflow(wf) => {
-                    workflow = workflows.get(&wf).expect(&format!("workflow {wf}"));
+                    workflow = workflows.get(&wf).unwrap_or_else(|| panic!("workflow {wf}"));
                 }
                 Target::Accept => {
                     sum += rating.total();
@@ -56,8 +56,8 @@ fn part2(txt: &str) -> usize {
 
     let t: Target = Target::Workflow("in".to_owned());
     let mut state = State::new();
-    let result = t.step(&mut state, &workflows);
-    result
+    
+    t.step(&mut state, &workflows)
 }
 
 #[derive(Debug, PartialEq, Eq, Clone)]

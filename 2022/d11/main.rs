@@ -84,7 +84,7 @@ impl FromStr for Monkey {
                 .map_err(|_| MonkeyParseError::BadOperation)?;
 
             let rest = sections[3..].join("\n");
-            let test: Test = rest.parse().map_err(|e| MonkeyParseError::BadTest(e))?;
+            let test: Test = rest.parse().map_err(MonkeyParseError::BadTest)?;
 
             Ok(Monkey {
                 id,
@@ -119,7 +119,7 @@ impl FromStr for Operation {
         let mut parts = s.split(" ").skip(3);
         let lhs: Value = parts
             .next()
-            .map_or(Err(format!("missing lhs")), |part| part.parse())?;
+            .map_or(Err("missing lhs".to_string()), |part| part.parse())?;
         let operand = match parts.next() {
             Some("*") => Ok(Operand::Multiply),
             Some("/") => Ok(Operand::Divide),
@@ -129,7 +129,7 @@ impl FromStr for Operation {
         }?;
         let rhs: Value = parts
             .next()
-            .map_or(Err(format!("missing rhs")), |part| part.parse())?;
+            .map_or(Err("missing rhs".to_string()), |part| part.parse())?;
         Ok(Operation { lhs, rhs, operand })
     }
 }
@@ -143,9 +143,7 @@ impl FromStr for Test {
             Some(line) => {
                 let result = line
                     .trim()
-                    .split(" ")
-                    .skip(3)
-                    .next()
+                    .split(" ").nth(3)
                     .map_or(Err(format!("bad test_div_by in {}", s)), |n| {
                         n.parse().or(Err(format!("bad test_div_by in {}", s)))
                     });
@@ -157,9 +155,7 @@ impl FromStr for Test {
             Some(line) => {
                 let result = line
                     .trim()
-                    .split(" ")
-                    .skip(5)
-                    .next()
+                    .split(" ").nth(5)
                     .map_or(Err(format!("bad true throw in {}", s)), |n| {
                         n.parse().or(Err(format!("bad true throw in {}", s)))
                     });
@@ -171,9 +167,7 @@ impl FromStr for Test {
             Some(line) => {
                 let result = line
                     .trim()
-                    .split(" ")
-                    .skip(5)
-                    .next()
+                    .split(" ").nth(5)
                     .map_or(Err(format!("bad false throw in {}", s)), |n| {
                         n.parse().or(Err(format!("bad false throw in {}", s)))
                     });
@@ -191,13 +185,13 @@ impl FromStr for Test {
 
 impl Operand {
     fn perform(&self, lhs: i64, rhs: i64) -> i64 {
-        let result = match self {
+        
+        match self {
             Operand::Add => lhs + rhs,
             Operand::Subtract => lhs - rhs,
             Operand::Multiply => lhs * rhs,
             Operand::Divide => lhs / rhs,
-        };
-        result
+        }
     }
 }
 

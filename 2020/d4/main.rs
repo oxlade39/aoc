@@ -14,7 +14,7 @@ fn main() {
     println!("part2: {}", part2(input));
     println!(
         "{:.2}ms",
-        (now.elapsed().subsec_nanos() as f32) / 1_000_000 as f32
+        (now.elapsed().subsec_nanos() as f32) / 1_000_000_f32
     );
 }
 
@@ -64,7 +64,7 @@ impl FromStr for Passport {
                 key_pair
                     .split(":")
                     .collect_tuple::<(&str, &str)>()
-                    .expect(&format!("tuple but was '{}' in '{}'", key_pair, s))
+                    .unwrap_or_else(|| panic!("tuple but was '{}' in '{}'", key_pair, s))
             })
             .collect();
 
@@ -116,7 +116,7 @@ impl FromStr for Length {
         match unit {
             "cm" => Ok(Length::Centimetres(s[..s.len() - 2].parse().unwrap())),
             "in" => Ok(Length::Inches(s[..s.len() - 2].parse().unwrap())),
-            _ => Ok(Length::Unknown(s.parse().expect(&format!("'{}'", s)))),
+            _ => Ok(Length::Unknown(s.parse().unwrap_or_else(|_| panic!("'{}'", s)))),
         }
     }
 }

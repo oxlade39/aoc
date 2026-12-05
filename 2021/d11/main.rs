@@ -18,7 +18,7 @@ fn part1() {
 
         println!("Step {}", step + 1);
         println!("{:?}", grid);
-        println!("");
+        println!();
     }
     println!("part1: {}", flash_count);
 }
@@ -55,8 +55,7 @@ fn neighbours(row: i32, col: i32) -> Vec<(i32, i32)> {
         .filter(|item| {
             let (y, x) = item;
             !(*y < 0 || *x < 0 || *y > 9 || *x > 9)
-        })
-        .map(|item| *item)
+        }).copied()
         .collect()
 }
 
@@ -123,7 +122,7 @@ impl Grid {
                     let col = item.1;
                     to_flash.remove(item);
 
-                    if flashed.insert(item.clone()) {
+                    if flashed.insert(*item) {
                         let neighbours = neighbours(row, col);
 
                         for n in neighbours {

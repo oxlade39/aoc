@@ -102,7 +102,7 @@ impl Boxes {
                 let focal_length = b
                     .lenses
                     .get(slot)
-                    .expect(&format!("expect slot for label {} in box {}", slot, i));
+                    .unwrap_or_else(|| panic!("expect slot for label {} in box {}", slot, i));
 
                 let my_focussing_power = lens_n * slot_num * (*focal_length as i64);
                 total += my_focussing_power;

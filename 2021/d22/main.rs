@@ -21,7 +21,7 @@ fn part1() {
         let (start_y, end_y) = parse_parts(axis.pop().unwrap());
         let (start_x, end_x) = parse_parts(axis.pop().unwrap());
 
-        if start_z < 0 || end_z > 100 || start_y < 0 || end_y > 100 || start_x < 0 || start_x > 100
+        if start_z < 0 || end_z > 100 || start_y < 0 || end_y > 100 || !(0..=100).contains(&start_x)
         {
             println!("bad line: {}", line);
             continue;

@@ -292,14 +292,14 @@ fn debug_moves(moves: &Vec<DirectionalKeypadTile>) {
     for m in moves {
         print!("{}", m);
     }
-    println!("");
+    println!();
 }
 
 #[allow(dead_code)]
 fn debug_reverse_moves(txt: &str) {
     let mut chain: RobotChain<2> = RobotChain::default();
     let g: Grid<DirectionalKeypadTile> = txt.parse().unwrap();
-    println!("");
+    println!();
     for (_, tile) in g.position_itr() {
         if let Some(out) = chain.move_arm(tile.clone()) {
             println!("{:?}", out);

@@ -27,7 +27,7 @@ fn part1() {
         }
 
         let (target_id, source_id, target_distances, source_distances) = path.pop().unwrap();
-        let (rot, trans) = find_shared_translation(&target_distances, &source_distances).unwrap();
+        let (rot, trans) = find_shared_translation(target_distances, source_distances).unwrap();
         let source = &scanners[source_id as usize];
 
         let transformed = match positions.remove(&source_id) {
@@ -186,7 +186,7 @@ fn sort_distances(
 ) -> Vec<(i8, i8, &Vec<Distance>, &Vec<Distance>)> {
     let mut path = Vec::new();
     let mut visited = HashSet::new();
-    visit_path(&distances, &mut path, &mut visited, (-1, 0));
+    visit_path(distances, &mut path, &mut visited, (-1, 0));
     path
 }
 
@@ -673,7 +673,7 @@ fn visit_path<'a>(
     for (left, right, left_d, right_d) in
         pairs.iter().filter(|(left, _right, _, _)| *left == pair.1)
     {
-        if visited.contains(right) == false && (*right, *left) != pair {
+        if !visited.contains(right) && (*right, *left) != pair {
             path.push((*left, *right, left_d, right_d));
             visited.insert(*right);
             visit_path(pairs, path, visited, (*left, *right));
@@ -683,7 +683,7 @@ fn visit_path<'a>(
     for (right, left, right_d, left_d) in
         pairs.iter().filter(|(_right, left, _, _)| *left == pair.1)
     {
-        if visited.contains(right) == false && (*right, *left) != pair {
+        if !visited.contains(right) && (*right, *left) != pair {
             path.push((*left, *right, left_d, right_d));
             visited.insert(*right);
             visit_path(pairs, path, visited, (*left, *right));

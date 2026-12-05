@@ -19,14 +19,14 @@ fn part1() {
     for line in all {
         let mut items: Vec<char> = Vec::new();
         for (i, next) in line.iter().enumerate() {
-            if let Some(close) = opens.get(&next) {
+            if let Some(close) = opens.get(next) {
                 items.push(*close);
             } else {
                 if next == items.last().unwrap() {
                     items.pop().unwrap();
                 } else {
                     // must be bad
-                    let p = points.get(&next).unwrap();
+                    let p = points.get(next).unwrap();
                     total_points += p;
                     break;
                 }
@@ -65,7 +65,7 @@ fn part2(incomplete: &Vec<Vec<char>>) {
     for it in incomplete {
         let mut line_total = 0;
         for c in it.iter().rev() {
-            line_total = line_total * 5;
+            line_total *= 5;
             let msg = format!("expected for {}", c);
             line_total += pt2_points.get(c).expect(&msg);
         }

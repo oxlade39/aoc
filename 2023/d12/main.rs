@@ -86,7 +86,7 @@ fn check<'a>(
 
     if &str[0..1] == "#" && str_len >= n[0] {
         let left = &str[0..n[0]];
-        if left.contains(&".") {
+        if left.contains(".") {
             // println!("here contains dot [{}]", n[0]);
             memo.insert((str, n), 0);
             return 0;
@@ -143,7 +143,7 @@ impl FromStr for Springs {
             .split(",")
             .map(|n| {
                 n.parse::<usize>()
-                    .expect(format!("bad num: '{}'", n).as_str())
+                    .unwrap_or_else(|_| panic!("bad num: '{}'", n))
             })
             .collect();
         Ok(Springs {
@@ -165,7 +165,7 @@ impl FromStr for ExpandedSprings {
             .split(",")
             .map(|n| {
                 n.parse::<usize>()
-                    .expect(format!("bad num: '{}'", n).as_str())
+                    .unwrap_or_else(|_| panic!("bad num: '{}'", n))
             })
             .collect_vec();
 

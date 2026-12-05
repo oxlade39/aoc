@@ -95,7 +95,7 @@ impl Puzzle {
         };
         if let Some(_moved) = was_moved {
             // move current into freed space
-            let tile_at_p = self.map.at(&p);
+            let tile_at_p = self.map.at(p);
             self.map.rows[next_pos.row][next_pos.col] = tile_at_p.clone();
             self.map.rows[p.row][p.col] = Tile::Space;
             Some(next_pos)
@@ -295,7 +295,7 @@ impl Puzzle2 {
         };
         if let Some(_moved) = was_moved {
             // move current into freed space
-            let tile_at_p = self.map.at(&p);
+            let tile_at_p = self.map.at(p);
             self.map.rows[next_pos.row][next_pos.col] = tile_at_p.clone();
             self.map.rows[p.row][p.col] = Tile2::Space;
             Some(next_pos)

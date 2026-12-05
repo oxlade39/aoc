@@ -39,7 +39,7 @@ fn part2(txt: &str) -> usize {
 
 fn parse(txt: &str) -> (HashMap<char, Vec<TowelPattern<'_>>>, Vec<&str>) {
     let (towels, to_check) = input::empty_line_chunks(txt).tuples().next().unwrap();
-    let towels = towels.split(", ").map(|p| TowelPattern(p));
+    let towels = towels.split(", ").map(TowelPattern);
 
     let mut patterns: HashMap<char, Vec<TowelPattern>> = HashMap::new();
 

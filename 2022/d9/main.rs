@@ -96,7 +96,7 @@ impl Head {
     where
         T: MoveListener,
     {
-        let old_position = self.pos.clone();
+        let old_position = self.pos;
         self.pos = new_head_position;
         if let Some(t) = self.tail.as_mut() {
             let move_deltas = (
@@ -169,7 +169,7 @@ fn depth(n: i32) -> Option<Head> {
     } else {
         Some(Head {
             pos: (0, 0),
-            tail: depth(n - 1).map(|next| Box::new(next)),
+            tail: depth(n - 1).map(Box::new),
         })
     }
 }

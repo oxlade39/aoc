@@ -51,7 +51,7 @@ fn chunk_3(input: &str) -> i32 {
                 .collect::<HashSet<_>>()
                 .intersection(&items[2])
                 .copied()
-                .map(|c| char_priority(c))
+                .map(char_priority)
                 .sum();
             i
         })

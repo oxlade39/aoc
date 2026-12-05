@@ -33,7 +33,7 @@ fn part1(txt: &str) -> usize {
         if !trailhead.is_empty() {
             let ends = trailhead
                 .iter()
-                .map(|path| path.last().unwrap().clone())
+                .map(|path| *path.last().unwrap())
                 .collect();
             match unique.get_mut(&start) {
                 Some(existing) => {
@@ -75,13 +75,12 @@ fn part2(txt: &str) -> usize {
 fn next(p: GridPosition, g: &Grid<usize>, path: &mut Vec<GridPosition>) -> Vec<Vec<GridPosition>> {
     let height = *g.at(&p) as i64;
 
-    if let Some(prev) = path.last() {
-        if height - *g.at(prev) as i64 != 1 {
+    if let Some(prev) = path.last()
+        && height - *g.at(prev) as i64 != 1 {
             return vec![];
         }
-    }
 
-    path.push(p.clone());
+    path.push(p);
 
     if height == 9 {
         return vec![path.clone()];

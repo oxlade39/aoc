@@ -98,8 +98,8 @@ impl PacketItem {
 
 fn parse(s: &str, index: usize, mut stack: Vec<Vec<PacketItem>>) -> Vec<Vec<PacketItem>> {
     if index >= s.len() {
-        if s != "" {
-            let pi = PacketItem::SimplePacketItem(s.parse().expect(format!("{:?}", s).as_str()));
+        if !s.is_empty() {
+            let pi = PacketItem::SimplePacketItem(s.parse().unwrap_or_else(|_| panic!("{:?}", s)));
             let mut top = stack.pop().unwrap_or(vec![]);
             top.push(pi);
             stack.push(top);

@@ -2,13 +2,13 @@
 pub const NEW_LINE: &'static str = "\r\n";
 
 #[cfg(not(windows))]
-pub const NEW_LINE: &'static str = "\n";
+pub const NEW_LINE: &str = "\n";
 
 #[cfg(windows)]
 pub const EMPTY_LINE: &'static str = "\r\n\r\n";
 
 #[cfg(not(windows))]
-pub const EMPTY_LINE: &'static str = "\n\n";
+pub const EMPTY_LINE: &str = "\n\n";
 
 pub fn empty_line_chunks<'a>(input: &'a str) -> std::str::Split<'a, &'a str> {
     input.split(EMPTY_LINE)

@@ -7,7 +7,7 @@ fn main() {
 
 fn part1() {
     let input = include_str!("input.txt");
-    let uniq_vec = vec![2, 4, 3, 7];
+    let uniq_vec = [2, 4, 3, 7];
     let unique: HashSet<_> = HashSet::from_iter(uniq_vec.iter());
     let mut count = 0;
 
@@ -57,7 +57,7 @@ fn line_to_number(line: &str) -> i64 {
     for (i, chunk) in right_chucks.iter().enumerate() {
         if let Some(it) = numbers.get(chunk) {
             let exp = right_chucks.len() - i - 1;
-            let value = (10 as i64).pow(exp as u32) * *it as i64;
+            let value = 10_i64.pow(exp as u32) * *it as i64;
             output_n += value;
         }
     }
@@ -142,7 +142,7 @@ fn create_mappings(positions: [char; 7]) -> HashMap<BTreeSet<char>, i32> {
         9,
     );
 
-    return layout_to_number;
+    layout_to_number
 }
 
 fn build_positions(left: &str) -> [char; 7] {
@@ -169,7 +169,7 @@ fn build_positions(left: &str) -> [char; 7] {
     }
 
     known_positions[0] = *known_numbers[1]
-        .symmetric_difference(&known_numbers[7])
+        .symmetric_difference(known_numbers[7])
         .next()
         .unwrap();
 
@@ -206,15 +206,15 @@ fn build_positions(left: &str) -> [char; 7] {
     }
     known_positions[4] = *eight.iter().next().unwrap();
 
-    println!("");
+    println!();
     println!("  {} ", known_positions[0]);
     println!("{}  {}", known_positions[1], known_positions[2]);
     println!("  {} ", known_positions[3]);
     println!("{}  {}", known_positions[4], known_positions[5]);
     println!("  {} ", known_positions[6]);
-    println!("");
+    println!();
 
-    return known_positions;
+    known_positions
 }
 
 fn intersect_all_of_length(n: usize, values: &Vec<HashSet<char>>) -> HashSet<char> {
@@ -225,7 +225,7 @@ fn intersect_all_of_length(n: usize, values: &Vec<HashSet<char>>) -> HashSet<cha
 fn intersection_all(sets: Vec<&HashSet<char>>) -> HashSet<char> {
     let mut first: HashSet<char> = sets[0].clone();
     for next in sets.iter().skip(1) {
-        first = first.intersection(*next).map(|c| *c).collect();
+        first = first.intersection(*next).copied().collect();
     }
 
     first

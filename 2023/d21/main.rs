@@ -137,7 +137,7 @@ impl Map {
         let mut next: HashSet<Point> = HashSet::new();
         let mut position_itr = current.into_iter();
 
-        while let Some(p) = position_itr.next() {
+        for p in position_itr {
             next.insert(p.transform(&Transform::left()));
             next.insert(p.transform(&Transform::right()));
             next.insert(p.transform(&Transform::up()));
@@ -188,7 +188,7 @@ impl FromChar for Position {
 
 impl Flip for Position {
     fn flip(&self) -> Self {
-        self.clone()
+        *self
     }
 }
 

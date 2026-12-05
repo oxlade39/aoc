@@ -47,11 +47,11 @@ impl Range {
     }
 
     pub fn from(&self) -> usize {
-        *&self.0
+        self.0
     }
 
     pub fn to(&self) -> usize {
-        *&self.1
+        self.1
     }
 
     pub fn update_less_than(&mut self, less_than: usize) {

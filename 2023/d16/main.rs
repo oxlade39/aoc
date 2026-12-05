@@ -199,8 +199,7 @@ fn step(
     match current_tile {
         Tile::Space => {
             let next = direction.apply(&current);
-            let p = step(contraption, direction, next, points, seen);
-            return p;
+            step(contraption, direction, next, points, seen);
         }
         Tile::DiagonalRight => {
             let next_dir: Direction = match direction {
@@ -211,7 +210,6 @@ fn step(
             };
             let next = next_dir.apply(&current);
             step(contraption, next_dir.clone(), next.clone(), points, seen);
-            return;
         }
         Tile::DiagonalLeft => {
             let next_dir: Direction = match direction {
@@ -222,18 +220,15 @@ fn step(
             };
             let next = next_dir.apply(&current);
             step(contraption, next_dir.clone(), next.clone(), points, seen);
-            return;
         }
         Tile::UpDown => match direction {
             Direction::Up => {
                 let next = direction.apply(&current);
                 step(contraption, direction.clone(), next.clone(), points, seen);
-                return;
             }
             Direction::Down => {
                 let next = direction.apply(&current);
                 step(contraption, direction.clone(), next.clone(), points, seen);
-                return;
             }
             Direction::Left | Direction::Right => {
                 let next_dir = Direction::Up;
@@ -243,7 +238,6 @@ fn step(
                 let next_dir = Direction::Down;
                 let next = next_dir.apply(&current);
                 step(contraption, next_dir, next.clone(), points, seen);
-                return;
             }
         },
         Tile::LeftRight => match direction {
@@ -255,13 +249,10 @@ fn step(
                 let next_dir = Direction::Right;
                 let next = next_dir.apply(&current);
                 step(contraption, next_dir.clone(), next.clone(), points, seen);
-
-                return;
             }
             Direction::Left | Direction::Right => {
                 let next = direction.apply(&current);
                 step(contraption, direction.clone(), next.clone(), points, seen);
-                return;
             }
         },
     }

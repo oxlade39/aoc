@@ -27,7 +27,7 @@ fn part2(txt: &str) -> String {
 
 fn min_steps(txt: &str, bytes: usize, end: Point) -> i64 {
     // invert y axis
-    let end = Point::new(end.x, end.y * -1);
+    let end = Point::new(end.x, -end.y);
 
     let points: HashSet<_> = txt
         .lines()
@@ -36,7 +36,7 @@ fn min_steps(txt: &str, bytes: usize, end: Point) -> i64 {
             let (x, y) = l.split_once(",").unwrap();
             let y: i64 = y.parse().unwrap();
             // invert axis because 0,0 is top,left (not bottom left)
-            Point::new(x.parse().unwrap(), y * -1)
+            Point::new(x.parse().unwrap(), -y)
         })
         .collect();
 
@@ -66,7 +66,7 @@ fn min_steps(txt: &str, bytes: usize, end: Point) -> i64 {
 
 fn first_blockage(txt: &str, end: Point) -> String {
     // invert y axis
-    let end = Point::new(end.x, end.y * -1);
+    let end = Point::new(end.x, -end.y);
 
     let points: Vec<_> = txt
         .lines()
@@ -74,7 +74,7 @@ fn first_blockage(txt: &str, end: Point) -> String {
             let (x, y) = l.split_once(",").unwrap();
             let y: i64 = y.parse().unwrap();
             // invert axis because 0,0 is top,left (not bottom left)
-            Point::new(x.parse().unwrap(), y * -1)
+            Point::new(x.parse().unwrap(), -y)
         })
         .collect();
 

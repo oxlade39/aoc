@@ -60,7 +60,7 @@ impl FromStr for Instruction {
             "addx" => Ok(Instruction::Addx(
                 parts[1]
                     .parse::<i32>()
-                    .map_err(|e| InstructionParseError::BadAddx(e))?,
+                    .map_err(InstructionParseError::BadAddx)?,
             )),
             "noop" => Ok(Instruction::Noop),
             unexpected => Err(InstructionParseError::UnexpectedInstruction(
@@ -125,7 +125,7 @@ fn part2(input: &str) -> [[char; 40]; 6] {
                 println!("Pixel: {}", j);
                 println!("Sprite Position: {:?}", sprite_vals);
                 print_crt(&crt_lines);
-                println!("");
+                println!();
             }
         }
     }
@@ -137,7 +137,7 @@ fn print_crt(crt: &[[char; 40]; 6]) {
         for col in line {
             print!("{}", col);
         }
-        println!("");
+        println!();
     }
 }
 

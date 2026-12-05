@@ -42,11 +42,10 @@ fn count_beams(
                 seen.insert(left_p);
                 split_total += count_beams(left_p, g, 0, seen);
             }
-            if let Some((right_p, _left)) = g.right_from(below_p).skip(1).take(1).next() {
-                if seen.insert(right_p) {
+            if let Some((right_p, _left)) = g.right_from(below_p).skip(1).take(1).next()
+                && seen.insert(right_p) {
                     split_total += count_beams(right_p, g, 1, seen);
                 }
-            }
 
             return split_total;
         }

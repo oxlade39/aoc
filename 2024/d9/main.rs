@@ -76,7 +76,7 @@ fn print_disk(d: &Vec<Block>) {
             }
         }
     }
-    println!("");
+    println!();
 }
 
 fn checksum(disk: &Vec<Block>) -> usize {
@@ -102,7 +102,7 @@ fn part2(txt: &str) -> usize {
 
         if i % 2 == 0 {
             let block = Block::File(i / 2);
-            disk.extend(std::iter::repeat_n(block, size as usize));
+            disk.extend(std::iter::repeat_n(block, size));
             let contiguous_block = ContiguousBlock::File(File {
                 position: pos,
                 size,
@@ -111,7 +111,7 @@ fn part2(txt: &str) -> usize {
             blocks.push(contiguous_block);
         } else {
             let block = Block::Space;
-            disk.extend(std::iter::repeat_n(block, size as usize));
+            disk.extend(std::iter::repeat_n(block, size));
             let contiguous_block = ContiguousBlock::Space(Space {
                 position: pos,
                 size,
@@ -130,7 +130,7 @@ fn part2(txt: &str) -> usize {
             break;
         }
         back_position -= 1;
-        let b = (&blocks[back_position]).clone();
+        let b = blocks[back_position];
         // println!("back_position: {}, {:?}", back_position, b);
         match b {
             ContiguousBlock::File(File { position, size, id }) => {
@@ -138,8 +138,8 @@ fn part2(txt: &str) -> usize {
                     let block_idx = found.position;
                     // reduce the free blocks by the file size
 
-                    found.position = found.position + size;
-                    found.size = found.size - size;
+                    found.position += size;
+                    found.size -= size;
 
                     for j in block_idx..block_idx + size {
                         disk[j] = Block::File(id);

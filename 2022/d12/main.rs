@@ -24,7 +24,7 @@ fn part1(input: &str) -> usize {
         &parsed,
         &parsed,
         &heuristic,
-        start.clone(),
+        *start,
         |p: &GridPosition| p == end,
     )
     .unwrap();
@@ -121,7 +121,7 @@ impl FromStr for HeightMap {
         }
 
         Ok(HeightMap {
-            start: start.ok_or_else(|| "start missing")?,
+            start: start.ok_or("start missing")?,
             end: end.ok_or_else(|| "end mising".to_string())?,
             map,
         })
@@ -130,8 +130,8 @@ impl FromStr for HeightMap {
 
 impl Cost<GridPosition, i64> for HeightMap {
     fn measure(&self, from: &GridPosition, to: &GridPosition) -> i64 {
-        let to_height = self.map.at(&to).height();
-        let from_height = self.map.at(&from).height();
+        let to_height = self.map.at(to).height();
+        let from_height = self.map.at(from).height();
         if (to_height - from_height) > 1 {
             i64::impossible()
         } else {
@@ -142,7 +142,7 @@ impl Cost<GridPosition, i64> for HeightMap {
 
 impl Neighbours<GridPosition> for HeightMap {
     fn neighbours(&self, state: &GridPosition) -> Vec<GridPosition> {
-        NonDiagonalNeighbours(&self.map).neighbours(&state)
+        NonDiagonalNeighbours(&self.map).neighbours(state)
     }
 }
 

@@ -9,7 +9,7 @@ fn part1() {
         .split(",")
         .map(|c| c.parse::<i64>().unwrap())
         .collect();
-    let max = (&positions).iter().max().unwrap().to_owned() as usize;
+    let max = positions.iter().max().unwrap().to_owned() as usize;
     println!("max: {}", max);
 
     let mut counts: Vec<i64> = vec![0; max];
@@ -19,7 +19,7 @@ fn part1() {
             counts[i] += (pos - i as i64).abs();
         }
     }
-    let min = (&counts).iter().min().unwrap();
+    let min = counts.iter().min().unwrap();
     println!("min: {}", min);
 }
 
@@ -29,7 +29,7 @@ fn part2() {
         .split(",")
         .map(|c| c.parse::<i64>().unwrap())
         .collect();
-    let max = (&positions).iter().max().unwrap().to_owned() as usize;
+    let max = positions.iter().max().unwrap().to_owned() as usize;
     println!("max: {}", max);
 
     let mut counts: Vec<i64> = vec![0; max];
@@ -41,6 +41,6 @@ fn part2() {
             counts[i] += triangle_n;
         }
     }
-    let min = (&counts).iter().min().unwrap();
+    let min = counts.iter().min().unwrap();
     println!("min: {}", min);
 }

@@ -28,7 +28,9 @@ fn part2(txt: &str) -> usize {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Default)]
 enum Tile {
+    #[default]
     Ash,
     Rock,
 }
@@ -42,11 +44,6 @@ impl std::fmt::Display for Tile {
     }
 }
 
-impl Default for Tile {
-    fn default() -> Self {
-        Tile::Ash
-    }
-}
 
 impl FromChar for Tile {
     type Err = String;

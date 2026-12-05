@@ -49,7 +49,7 @@ struct Instruction {
 impl From<Instruction> for Transform {
     fn from(value: Instruction) -> Self {
         let dir: Transform = value.direction.into();
-        (dir * value.count as i64).into()
+        (dir * value.count as i64)
     }
 }
 
@@ -109,7 +109,7 @@ struct Polygon(Vec<Point>);
 
 impl Polygon {
     fn area(&self) -> i64 {
-        let first = self.0.iter().next().unwrap();
+        let first = self.0.first().unwrap();
         let (area, perim, _) =
             self.0
                 .iter()

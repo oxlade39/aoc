@@ -16,7 +16,7 @@ fn main() {
 
     let remaining = lines
         .map(|line| line.trim())
-        .filter(|line| line.len() > 0)
+        .filter(|line| !line.is_empty())
         .collect::<Vec<_>>();
     let board_lines = remaining.chunks(5);
 
@@ -30,8 +30,8 @@ fn main() {
 fn parse_boards(boards: Chunks<&str>) -> Vec<Board> {
     let mut parsed_boards = vec![Board::default(); boards.len()];
     for (board_idx, board) in boards.enumerate() {
-        for (row_num, row) in board.into_iter().enumerate() {
-            for (col_num, col) in row.split(" ").filter(|item| item.len() > 0).enumerate() {
+        for (row_num, row) in board.iter().enumerate() {
+            for (col_num, col) in row.split(" ").filter(|item| !item.is_empty()).enumerate() {
                 let value = col.parse().unwrap();
                 parsed_boards[board_idx].update(row_num, col_num, value);
             }

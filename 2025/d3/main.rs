@@ -52,7 +52,7 @@ impl FromStr for Bank {
             .filter(|s| &"" != s)
             .map(|b| b.parse::<Batery>().expect("battery"))
             .collect();
-        return Ok(Bank(bats));
+        Ok(Bank(bats))
     }
 }
 

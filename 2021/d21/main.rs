@@ -11,8 +11,7 @@ fn part1() {
     let input = include_str!("input.txt");
 
     let player_one = input
-        .lines()
-        .nth(0)
+        .lines().next()
         .unwrap()
         .chars()
         .last()
@@ -69,8 +68,7 @@ fn part1() {
 fn part2() {
     let input = include_str!("input.txt");
     let player_one = input
-        .lines()
-        .nth(0)
+        .lines().next()
         .unwrap()
         .chars()
         .last()

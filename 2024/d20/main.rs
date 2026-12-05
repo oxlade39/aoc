@@ -94,7 +94,7 @@ fn build_shortcuts(
                         let saving = left_left_path_index - step - 2;
                         if saving > 0 {
                             shortcuts.push(Shortcut {
-                                from: p.clone(),
+                                from: *p,
                                 to: left_left,
                                 wall: left,
                                 step_from: step,
@@ -120,7 +120,7 @@ fn build_shortcuts(
                         let saving = right_right_path_index - step - 2;
                         if saving > 0 {
                             shortcuts.push(Shortcut {
-                                from: p.clone(),
+                                from: *p,
                                 to: right_right,
                                 wall: right,
                                 step_from: step,
@@ -145,7 +145,7 @@ fn build_shortcuts(
                         let saving = up_up_path_index - step - 2;
                         if saving > 0 {
                             shortcuts.push(Shortcut {
-                                from: p.clone(),
+                                from: *p,
                                 to: up_up,
                                 wall: up,
                                 step_from: step,
@@ -171,7 +171,7 @@ fn build_shortcuts(
                         let saving = down_down_path_index - step - 2;
                         if saving > 0 {
                             shortcuts.push(Shortcut {
-                                from: p.clone(),
+                                from: *p,
                                 to: down_down,
                                 wall: down,
                                 step_from: step,
@@ -190,15 +190,15 @@ fn build_shortcuts(
 fn path(g: &Grid<Tile>) -> Vec<GridPosition> {
     let mut path: Vec<GridPosition> = Vec::new();
 
-    let mut current = start(&g);
+    let mut current = start(g);
     path.push(current);
     let mut prev = current;
-    while let Some(p) = next(&g, &prev, &current) {
+    while let Some(p) = next(g, &prev, &current) {
         prev = current;
         current = p;
-        path.push(p.clone());
+        path.push(p);
     }
-    path.push(end(&g));
+    path.push(end(g));
     path
 }
 

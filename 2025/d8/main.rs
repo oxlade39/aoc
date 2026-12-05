@@ -84,7 +84,7 @@ fn all_points(txt: &str) -> Vec<Position> {
             let x = points.next().expect("x").parse().unwrap();
             let y = points.next().expect("y").parse().unwrap();
             let z = points.next().expect("z").parse().unwrap();
-            Position { x: x, y, z }
+            Position { x, y, z }
         })
         .collect()
 }

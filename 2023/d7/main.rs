@@ -181,9 +181,7 @@ impl<T: CardOrdering + std::cmp::PartialEq> PartialOrd for Hand<T> {
                         let self_order = T::order(&self_cards[i]);
                         let other_order = T::order(&other_cards[i]);
                         self_order.cmp(&other_order)
-                    })
-                    .filter(|order| !order.is_eq())
-                    .next()
+                    }).find(|order| !order.is_eq())
             }
             other => Some(other),
         }
@@ -209,7 +207,7 @@ impl<T: CardOrdering> FromStr for Hand<T> {
             .next()
             .expect("cards")
             .chars()
-            .map(|c| Card(c))
+            .map(Card)
             .collect();
         let bid = parts.next().expect("bid").parse::<i64>().expect("number");
 

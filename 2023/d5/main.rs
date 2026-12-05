@@ -184,7 +184,7 @@ impl FromStr for Range {
             panic!("bad range: {}", s);
         }
         Ok(Range {
-            source: parts[1].parse::<i64>().expect(&format!("{}", parts[1])),
+            source: parts[1].parse::<i64>().expect(parts[1]),
             destination: parts[0].parse::<i64>().unwrap(),
             length: parts[2].parse::<i64>().unwrap(),
         })

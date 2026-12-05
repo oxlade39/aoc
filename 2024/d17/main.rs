@@ -252,7 +252,7 @@ impl Registers {
                     ComboOperand::Reserved => panic!("reserved used"),
                 };
                 let result = operand_value % 8;
-                if self.output.len() > 0 {
+                if !self.output.is_empty() {
                     self.output.push(',');
                 }
                 self.output.push_str(format!("{}", result).as_str());

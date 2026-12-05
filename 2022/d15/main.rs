@@ -161,26 +161,19 @@ impl Debug for Map {
                     write!(f, ".")?;
                 }
             }
-            writeln!(f, "")?;
+            writeln!(f)?;
         }
         Ok(())
     }
 }
 
 #[derive(Debug, PartialEq)]
+#[derive(Default)]
 struct ExclusionArea {
     exclusion_size: i64,
     exclusions: Vec<(i64, i64)>,
 }
 
-impl Default for ExclusionArea {
-    fn default() -> Self {
-        Self {
-            exclusion_size: 0,
-            exclusions: vec![],
-        }
-    }
-}
 
 impl ExclusionArea {
     fn exclude(&mut self, range: (i64, i64)) {

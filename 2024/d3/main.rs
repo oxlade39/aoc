@@ -9,14 +9,14 @@ fn main() {
     println!("part2: {}", part2(input));
     println!(
         "{:.2}ms",
-        (now.elapsed().subsec_nanos() as f32) / 1_000_000 as f32
+        (now.elapsed().subsec_nanos() as f32) / 1_000_000_f32
     );
 }
 
 static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"mul\((\d{1,3}),(\d{1,3})\)").unwrap());
 
 fn part1(txt: &str) -> i64 {
-    RE.captures_iter(&txt)
+    RE.captures_iter(txt)
         .map(|c| c.extract())
         .fold(0, |accum, (_, [left, right])| {
             let l: i64 = left.parse().unwrap();

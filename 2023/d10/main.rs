@@ -162,7 +162,7 @@ fn next<'a>(g: &Grid, next: Point, plane: &Plane, seen: &mut HashSet<Point>) -> 
             }
             Connects::Up => {
                 let up_point = next.transform(&(0, 1).into());
-                if up_point.within(&plane) && !seen.contains(&up_point) {
+                if up_point.within(plane) && !seen.contains(&up_point) {
                     let up = g.at(&up_point);
                     if up.connects().contains(&Connects::Down) {
                         return Some(up_point);
@@ -171,7 +171,7 @@ fn next<'a>(g: &Grid, next: Point, plane: &Plane, seen: &mut HashSet<Point>) -> 
             }
             Connects::Left => {
                 let left_point = next.transform(&(-1, 0).into());
-                if left_point.within(&plane) && !seen.contains(&left_point) {
+                if left_point.within(plane) && !seen.contains(&left_point) {
                     let left = g.at(&left_point);
                     if left.connects().contains(&Connects::Right) {
                         return Some(left_point);
@@ -180,7 +180,7 @@ fn next<'a>(g: &Grid, next: Point, plane: &Plane, seen: &mut HashSet<Point>) -> 
             }
             Connects::Right => {
                 let right_point = next.transform(&(1, 0).into());
-                if right_point.within(&plane) && !seen.contains(&right_point) {
+                if right_point.within(plane) && !seen.contains(&right_point) {
                     let right = g.at(&right_point);
                     if right.connects().contains(&Connects::Left) {
                         return Some(right_point);

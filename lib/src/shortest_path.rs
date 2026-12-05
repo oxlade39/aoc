@@ -159,7 +159,7 @@ where
             while let Some(p) = path_node {
                 let next = came_from.remove(&p);
                 if let Some(ref p1) = next {
-                    let node_cost = cost.measure(&p1, &p);
+                    let node_cost = cost.measure(p1, &p);
                     path.push((p, node_cost));
                     total_cost += node_cost;
                 }
@@ -217,11 +217,11 @@ impl<'a, T> Neighbours<GridPosition> for NonDiagonalNeighbours<'a, T> {
             result.push(state.right());
         }
 
-        if state.row as i32 - 1 >= 0 {
+        if state.row as i32 > 0 {
             result.push(state.up());
         }
 
-        if state.col as i32 - 1 >= 0 {
+        if state.col as i32 > 0 {
             result.push(state.left());
         }
 

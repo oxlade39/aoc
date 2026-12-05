@@ -67,8 +67,8 @@ impl FromStr for Part1Input {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<_> = s.lines().collect_vec();
 
-        let time_part = parts[0].split(":").skip(1).next().unwrap();
-        let distance_part = parts[1].split(":").skip(1).next().unwrap();
+        let time_part = parts[0].split(":").nth(1).unwrap();
+        let distance_part = parts[1].split(":").nth(1).unwrap();
 
         let re = regex::Regex::new(r"\d+").unwrap();
 
@@ -94,8 +94,8 @@ impl FromStr for Part2Input {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<_> = s.lines().collect_vec();
 
-        let time_part = parts[0].split(":").skip(1).next().unwrap();
-        let distance_part = parts[1].split(":").skip(1).next().unwrap();
+        let time_part = parts[0].split(":").nth(1).unwrap();
+        let distance_part = parts[1].split(":").nth(1).unwrap();
 
         let time: i64 = time_part.replace(" ", "").parse().expect("time");
         let distance: i64 = distance_part.replace(" ", "").parse().expect("distance");

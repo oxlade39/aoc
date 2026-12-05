@@ -19,7 +19,7 @@ fn part1(txt: &str) -> usize {
     for i in 0..bricks.len() {
         let supports = &collisions.supports[i];
 
-        if supports.len() == 0 {
+        if supports.is_empty() {
             count += 1;
         } else {
             let can_remove = supports
@@ -60,7 +60,7 @@ fn drop_down(bricks: &mut Vec<Brick>) -> Collisions {
             if collided {
                 break;
             }
-            *&mut bricks[i] = moved_down;
+            bricks[i] = moved_down;
         }
     }
     // not sure if needed. I think bricks might be able to change order
@@ -74,15 +74,15 @@ struct Brick([usize; 6]);
 
 impl Brick {
     fn x(&self) -> Range {
-        return Range::new(self.0[0].min(self.0[3]), self.0[0].max(self.0[3]) + 1);
+        Range::new(self.0[0].min(self.0[3]), self.0[0].max(self.0[3]) + 1)
     }
 
     fn y(&self) -> Range {
-        return Range::new(self.0[1].min(self.0[4]), self.0[1].max(self.0[4]) + 1);
+        Range::new(self.0[1].min(self.0[4]), self.0[1].max(self.0[4]) + 1)
     }
 
     fn z(&self) -> Range {
-        return Range::new(self.0[2].min(self.0[5]), self.0[2].max(self.0[5]) + 1);
+        Range::new(self.0[2].min(self.0[5]), self.0[2].max(self.0[5]) + 1)
     }
 
     fn overlaps(&self, other: &Self) -> bool {

@@ -7,7 +7,7 @@ fn main() {
 
     let heights = parse_heights(input);
     let scores = build_scenic_score_grid(&heights);
-    let max_score = scores.iter().flat_map(|row| row).max().unwrap();
+    let max_score = scores.iter().flatten().max().unwrap();
     println!("part2: {}", max_score);
 }
 

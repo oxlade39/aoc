@@ -27,11 +27,10 @@ impl Solver for Day6 {
         for i in 0..chars.len() {
             // println!("- i: {:?} - current: {:?} - window: {:?}", i, chars[i], window);
             if i > self.distinct_count - 1 {
-                if let Some(count) = window.remove(&chars[i - self.distinct_count]) {
-                    if count > 1 {
+                if let Some(count) = window.remove(&chars[i - self.distinct_count])
+                    && count > 1 {
                         window.insert(chars[i - self.distinct_count], count - 1);
                     }
-                }
                 if let Some(count) = window.insert(chars[i], 1) {
                     window.insert(chars[i], count + 1);
                 }

@@ -131,7 +131,7 @@ fn print_points(green: &HashSet<Point>, rows: i64, cols: i64) {
                 print!(".")
             }
         }
-        println!("");
+        println!();
     }
 }
 

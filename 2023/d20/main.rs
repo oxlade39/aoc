@@ -45,9 +45,7 @@ fn part2(txt: &str) -> usize {
         .expect("something must feed 'RX'");
 
     let rx_grand_parents = module_config
-        .modules
-        .iter()
-        .filter_map(|(_, module)| match module {
+        .modules.values().filter_map(|module| match module {
             Module::Conjunction(name, _inputs, children) => {
                 if children.iter().any(|child| child == rx_parent) {
                     Some(name.clone())
@@ -115,7 +113,7 @@ impl ModuleConfig {
                     if pulse == Pulse::Low {
                         let pulse = state.flip();
                         for c in children.iter() {
-                            inbox.push_back((name.to_owned(), c.clone(), pulse.clone()));
+                            inbox.push_back((name.to_owned(), c.clone(), pulse));
                         }
                     }
                 }
@@ -239,8 +237,8 @@ impl Module {
         match self {
             Module::Button => BUTTON,
             Module::Broadcaster(_) => BROADCASTER,
-            Module::FlipFlop(name, _, _) => &name,
-            Module::Conjunction(name, _, _) => &name,
+            Module::FlipFlop(name, _, _) => name,
+            Module::Conjunction(name, _, _) => name,
             Module::RX(_) => RX,
         }
     }

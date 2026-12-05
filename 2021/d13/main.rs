@@ -18,14 +18,14 @@ fn part1() {
     let result = folds
         .iter()
         .take(1)
-        .fold(positions.clone(), |accum, item| fold(accum, item));
+        .fold(positions.clone(), fold);
 
     print_grid(&result);
 
     let result2 = folds
         .iter()
         .take(2)
-        .fold(positions.clone(), |accum, item| fold(accum, item));
+        .fold(positions.clone(), fold);
 
     print_grid(&result2);
 }
@@ -34,7 +34,7 @@ fn print_grid(result: &HashSet<(i64, i64)>) {
     let max_x = result.iter().map(|(x, _y)| *x).max().unwrap();
     let max_y = result.iter().map(|(_x, y)| *y).max().unwrap();
 
-    println!("");
+    println!();
     for y in 0..max_y + 1 {
         for x in 0..max_x + 1 {
             let pos = (x, y);
@@ -44,9 +44,9 @@ fn print_grid(result: &HashSet<(i64, i64)>) {
                 print!(" ")
             }
         }
-        println!("")
+        println!()
     }
-    println!("");
+    println!();
 }
 
 fn fold(positions: HashSet<(i64, i64)>, fold: &Fold) -> HashSet<(i64, i64)> {
@@ -60,7 +60,7 @@ fn fold_y(positions: HashSet<(i64, i64)>, fold: i64) -> HashSet<(i64, i64)> {
     let mut result: HashSet<(i64, i64)> = HashSet::new();
 
     for no_move in positions.iter().filter(|(_x, y)| *y < fold) {
-        result.insert(no_move.clone());
+        result.insert(*no_move);
     }
 
     for (x, y) in positions.iter().filter(|(_x, y)| *y > fold) {
@@ -79,7 +79,7 @@ fn fold_x(positions: HashSet<(i64, i64)>, fold: i64) -> HashSet<(i64, i64)> {
     let mut result: HashSet<(i64, i64)> = HashSet::new();
 
     for no_move in positions.iter().filter(|(x, _y)| *x < fold) {
-        result.insert(no_move.clone());
+        result.insert(*no_move);
     }
 
     for (x, y) in positions.iter().filter(|(x, _y)| *x > fold) {
@@ -135,7 +135,7 @@ fn part2() {
 
     let result = folds
         .iter()
-        .fold(positions, |accum, item| fold(accum, item));
+        .fold(positions, fold);
 
     print_grid(&result);
 }
@@ -146,7 +146,7 @@ fn parse(input: &str, positions: &mut HashSet<(i64, i64)>, folds: &mut Vec<Fold>
             continue;
         }
 
-        if line.chars().nth(0).unwrap() != 'f' {
+        if line.chars().next().unwrap() != 'f' {
             let parts: Vec<_> = line.split(",").collect();
             let x: i64 = parts[0].parse().unwrap();
             let y: i64 = parts[1].parse().unwrap();

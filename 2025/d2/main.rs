@@ -57,7 +57,7 @@ impl ProductRange {
 }
 
 fn is_symetric_around_half(s: &str, offset: usize) -> bool {
-    if s.len() % 2 != 0 {
+    if !s.len().is_multiple_of(2) {
         return false;
     }
 
@@ -83,7 +83,7 @@ fn is_symetric_around_half(s: &str, offset: usize) -> bool {
 fn repeats(s: &str) -> bool {
     for size in 0..(s.len() / 2) {
         let seq = &s[0..size + 1];
-        if s.len() % (size + 1) != 0 {
+        if !s.len().is_multiple_of(size + 1) {
             continue;
         }
         let max_num_possible_reps = s.len() / (size + 1);

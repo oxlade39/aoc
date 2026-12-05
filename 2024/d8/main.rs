@@ -67,7 +67,7 @@ fn antenna_positions(
             let t = g.at(&p);
             match t {
                 Tile::Antenna(c) => {
-                    antenna_position_set.insert(p.clone());
+                    antenna_position_set.insert(p);
                     match antenna_positions.get_mut(c) {
                         Some(existing) => {
                             existing.insert(p);
@@ -97,7 +97,7 @@ fn print(g: &Grid<Tile>) {
                 Tile::Space => print!("."),
             }
         }
-        println!("");
+        println!();
     }
 }
 
@@ -116,7 +116,7 @@ fn print_with_antinodes(g: &Grid<Tile>, antinodes: &HashSet<GridPosition>) {
                 }
             }
         }
-        println!("");
+        println!();
     }
 }
 
@@ -159,8 +159,8 @@ fn calc_harmonic_antinodes(
         }
         results.insert(GridPosition::new(col as usize, row as usize));
 
-        col = col + col_delta;
-        row = row + row_delta;
+        col += col_delta;
+        row += row_delta;
     }
 
     // other side
@@ -172,8 +172,8 @@ fn calc_harmonic_antinodes(
         }
         results.insert(GridPosition::new(col as usize, row as usize));
 
-        col = col - col_delta;
-        row = row - row_delta;
+        col -= col_delta;
+        row -= row_delta;
     }
     results
 }

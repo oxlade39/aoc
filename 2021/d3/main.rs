@@ -31,9 +31,9 @@ fn main() -> io::Result<()> {
         let pos = (WIDTH - 1) - i;
         let bit = bits[pos];
         if bit > hurdle {
-            g_total = g_total + 2_i32.pow(i.try_into().unwrap())
+            g_total += 2_i32.pow(i.try_into().unwrap())
         } else {
-            e_total = e_total + 2_i32.pow(i.try_into().unwrap())
+            e_total += 2_i32.pow(i.try_into().unwrap())
         };
     }
 

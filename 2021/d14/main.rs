@@ -11,7 +11,7 @@ fn main() {
 fn part1() {
     let input = include_str!("input.txt");
 
-    let chain = input.lines().nth(0).unwrap();
+    let chain = input.lines().next().unwrap();
     let mut insertions: HashMap<[char; 2], Insertion> = HashMap::new();
 
     for line in input.lines().skip(2) {
@@ -28,8 +28,8 @@ fn part1() {
     let mut counts: HashMap<char, i64> = HashMap::new();
 
     for c in &input {
-        if let Some(existing) = counts.insert(c.clone(), 1) {
-            counts.insert(c.clone(), existing + 1);
+        if let Some(existing) = counts.insert(*c, 1) {
+            counts.insert(*c, existing + 1);
         }
     }
 
@@ -92,7 +92,7 @@ impl FromStr for Insertion {
 fn part2() {
     let input = include_str!("input.txt");
 
-    let chain = input.lines().nth(0).unwrap();
+    let chain = input.lines().next().unwrap();
     let mut insertions: HashMap<[char; 2], Insertion> = HashMap::new();
 
     for line in input.lines().skip(2) {
@@ -177,7 +177,7 @@ fn step2(
                 result.insert(new_right, v + existing);
             }
         } else {
-            result.insert(k.clone(), *v);
+            result.insert(*k, *v);
         }
     }
 

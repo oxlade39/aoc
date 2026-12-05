@@ -42,7 +42,7 @@ fn part2(txt: &str) -> usize {
         position: visited_map.map.start,
     };
 
-    let end = visited_map.map.end.clone();
+    let end = visited_map.map.end;
     let end_state = |r: &Reindeer| r.position == end;
 
     let mut best_cost = 10000000000000;

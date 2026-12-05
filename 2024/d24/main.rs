@@ -54,7 +54,7 @@ fn part1(txt: &str) -> u64 {
         );
     }
 
-    return found_z.iter().fold(0, |acc, &b| (acc << 1) | b as u64);
+    found_z.iter().fold(0, |acc, &b| (acc << 1) | b as u64)
 }
 
 fn part2(txt: &str) -> String {
@@ -129,39 +129,36 @@ fn part2(txt: &str) -> String {
         }
 
         if c.to.starts_with("z") && c.to != "z00" {
-            if c.to != "z00" {
-                if c.from_left.starts_with("x")
+            if c.to != "z00"
+                && (c.from_left.starts_with("x")
                     || c.from_left.starts_with("y")
                     || c.from_right.starts_with("x")
-                    || c.from_right.starts_with("y")
+                    || c.from_right.starts_with("y"))
                 {
                     println!(
                         "[{}] A gate with Zxx as its output cannot directly use Xn or Yn as inputs exept the first bit Z00",
-                        &c.to
+                        c.to
                     );
                     rule_breaks.insert(c.clone());
                 }
-            }
 
-            if c.to != "z45" {
-                if &c.gate != &Gate::XOR {
+            if c.to != "z45"
+                && c.gate != Gate::XOR {
                     println!("[{}] Output to a zxx should always be an XOR", c.to);
                     rule_breaks.insert(c.clone());
                 }
-            }
         }
 
         match c.gate {
             Gate::AND => {
-                if let Some(input_to) = connections_by_input.get(&c.to) {
-                    if input_to.contains_key(&Gate::AND) || input_to.contains_key(&Gate::XOR) {
+                if let Some(input_to) = connections_by_input.get(&c.to)
+                    && (input_to.contains_key(&Gate::AND) || input_to.contains_key(&Gate::XOR)) {
                         println!("[{}] AND gate can only be input to an OR gate", c.to);
                         rule_breaks.insert(c.clone());
                     }
-                }
 
-                if let Some(input_left) = initial_connection_by_output.get(&c.from_left) {
-                    if input_left.from_left != "x00"
+                if let Some(input_left) = initial_connection_by_output.get(&c.from_left)
+                    && input_left.from_left != "x00"
                         && input_left.from_right != "x00"
                         && input_left.gate == Gate::AND
                     {
@@ -171,9 +168,8 @@ fn part2(txt: &str) -> String {
                         );
                         rule_breaks.insert(input_left.clone());
                     }
-                }
-                if let Some(input_right) = initial_connection_by_output.get(&c.from_right) {
-                    if input_right.from_left != "x00"
+                if let Some(input_right) = initial_connection_by_output.get(&c.from_right)
+                    && input_right.from_left != "x00"
                         && input_right.from_right != "x00"
                         && input_right.gate == Gate::AND
                     {
@@ -183,66 +179,58 @@ fn part2(txt: &str) -> String {
                         );
                         rule_breaks.insert(input_right.clone());
                     }
-                }
             }
             Gate::XOR => {
-                if !c.from_left.starts_with("x") && !c.from_left.starts_with("y") {
-                    if !c.to.starts_with("z") {
+                if !c.from_left.starts_with("x") && !c.from_left.starts_with("y")
+                    && !c.to.starts_with("z") {
                         println!(
                             "[{}] XOR gate must output to z if non input {} XOR {} -> {}",
                             c.to, c.from_left, c.from_right, c.to
                         );
                         rule_breaks.insert(c.clone());
                     }
-                }
 
-                if let Some(input_to) = connections_by_input.get(&c.to) {
-                    if input_to.contains_key(&Gate::OR) {
+                if let Some(input_to) = connections_by_input.get(&c.to)
+                    && input_to.contains_key(&Gate::OR) {
                         println!("[{}] XOR gate can only be input to an AND/XOR gate", c.to);
                         rule_breaks.insert(c.clone());
                     }
-                }
-                if let Some(input_left) = initial_connection_by_output.get(&c.from_left) {
-                    if c.to != "z01" && input_left.gate == Gate::AND {
+                if let Some(input_left) = initial_connection_by_output.get(&c.from_left)
+                    && c.to != "z01" && input_left.gate == Gate::AND {
                         println!("[{}] XOR gate cannot take AND gate as input", input_left.to);
                         rule_breaks.insert(input_left.clone());
                     }
-                }
-                if let Some(input_right) = initial_connection_by_output.get(&c.from_right) {
-                    if c.to != "z01" && input_right.gate == Gate::AND {
+                if let Some(input_right) = initial_connection_by_output.get(&c.from_right)
+                    && c.to != "z01" && input_right.gate == Gate::AND {
                         println!(
                             "[{}] XOR gate cannot take AND gate as input",
                             input_right.to
                         );
                         rule_breaks.insert(input_right.clone());
                     }
-                }
             }
             Gate::OR => {
-                if let Some(input_to) = connections_by_input.get(&c.to) {
-                    if input_to.contains_key(&Gate::OR) {
+                if let Some(input_to) = connections_by_input.get(&c.to)
+                    && input_to.contains_key(&Gate::OR) {
                         println!("[{}] OR gate can only be input of AND/XOR gate", c.to);
                         rule_breaks.insert(c.clone());
                     }
-                }
-                if let Some(input_left) = initial_connection_by_output.get(&c.from_left) {
-                    if input_left.gate != Gate::AND {
+                if let Some(input_left) = initial_connection_by_output.get(&c.from_left)
+                    && input_left.gate != Gate::AND {
                         println!(
                             "[{}] OR gate can only take AND gate as input",
                             input_left.to
                         );
                         rule_breaks.insert(input_left.clone());
                     }
-                }
-                if let Some(input_right) = initial_connection_by_output.get(&c.from_right) {
-                    if input_right.gate != Gate::AND {
+                if let Some(input_right) = initial_connection_by_output.get(&c.from_right)
+                    && input_right.gate != Gate::AND {
                         println!(
                             "[{}] OR gate can only take AND gate as input",
                             input_right.to
                         );
                         rule_breaks.insert(input_right.clone());
                     }
-                }
             }
         }
     }
@@ -271,7 +259,7 @@ fn wire_value(
 
     let connection = connection_by_output
         .get(&name)
-        .expect(format!("Connection with name: {:?}", name).as_str());
+        .unwrap_or_else(|| panic!("Connection with name: {:?}", name));
     let left = wire_value(
         connection.from_left.clone(),
         known_wires,
@@ -301,7 +289,7 @@ fn wire_value(
     known_wires.insert(name.clone(), new_wire.clone());
 
     // println!("wire value: {} = {}", name, new_wire.value);
-    return Some(new_wire);
+    Some(new_wire)
 }
 
 #[derive(Debug, Clone)]

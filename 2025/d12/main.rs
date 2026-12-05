@@ -1,5 +1,5 @@
 use core::{fmt, str};
-use std::{fmt::Debug, hash::Hash, str::FromStr, time::Instant, usize};
+use std::{fmt::Debug, hash::Hash, str::FromStr, time::Instant};
 
 use aoclib::{
     grid::{Flip, FromChar, Grid, GridPosition},
@@ -61,7 +61,9 @@ impl Hash for Present {
 }
 
 #[derive(PartialEq, Eq, Clone, Copy, Hash)]
+#[derive(Default)]
 enum Tile {
+    #[default]
     Space,
     Taken,
 }
@@ -84,11 +86,6 @@ impl fmt::Display for Tile {
     }
 }
 
-impl Default for Tile {
-    fn default() -> Self {
-        Tile::Space
-    }
-}
 
 impl FromChar for Tile {
     type Err = String;

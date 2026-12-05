@@ -139,31 +139,31 @@ impl Plot {
 
         for p in &self.positions {
             if p.row == 0 {
-                top_sides.insert(p.clone());
+                top_sides.insert(*p);
             } else {
                 if !&self.positions.contains(&p.up()) {
-                    top_sides.insert(p.clone());
+                    top_sides.insert(*p);
                 }
             }
             if p.col == 0 {
-                left_sides.insert(p.clone());
+                left_sides.insert(*p);
             } else {
                 if !&self.positions.contains(&p.left()) {
-                    left_sides.insert(p.clone());
+                    left_sides.insert(*p);
                 }
             }
             if p.row == g.height() - 1 {
-                bottom_sides.insert(p.clone());
+                bottom_sides.insert(*p);
             } else {
                 if !&self.positions.contains(&p.down()) {
-                    bottom_sides.insert(p.clone());
+                    bottom_sides.insert(*p);
                 }
             }
             if p.col == g.width() - 1 {
-                right_sides.insert(p.clone());
+                right_sides.insert(*p);
             } else {
                 if !&self.positions.contains(&p.right()) {
-                    right_sides.insert(p.clone());
+                    right_sides.insert(*p);
                 }
             }
         }
@@ -172,10 +172,10 @@ impl Plot {
         for p in top_sides {
             match tops.get_mut(&p.row) {
                 Some(existing) => {
-                    existing.push(p.clone());
+                    existing.push(p);
                 }
                 _ => {
-                    tops.insert(p.row, vec![p.clone()]);
+                    tops.insert(p.row, vec![p]);
                 }
             }
         }
@@ -183,10 +183,10 @@ impl Plot {
         for p in bottom_sides {
             match bottoms.get_mut(&p.row) {
                 Some(existing) => {
-                    existing.push(p.clone());
+                    existing.push(p);
                 }
                 _ => {
-                    bottoms.insert(p.row, vec![p.clone()]);
+                    bottoms.insert(p.row, vec![p]);
                 }
             }
         }
@@ -194,7 +194,7 @@ impl Plot {
         let mut hs = 0;
         let mut h_gaps = 0;
         for (_k, mut v) in tops {
-            v.sort_by(|a, b| a.col.cmp(&b.col));
+            v.sort_by_key(|a| a.col);
             hs += 1;
             for (left, right) in v.iter().tuple_windows() {
                 if &left.right() != right {
@@ -203,7 +203,7 @@ impl Plot {
             }
         }
         for (_k, mut v) in bottoms {
-            v.sort_by(|a, b| a.col.cmp(&b.col));
+            v.sort_by_key(|a| a.col);
             hs += 1;
             for (left, right) in v.iter().tuple_windows() {
                 if &left.right() != right {
@@ -216,10 +216,10 @@ impl Plot {
         for p in left_sides {
             match lefts.get_mut(&p.col) {
                 Some(existing) => {
-                    existing.push(p.clone());
+                    existing.push(p);
                 }
                 _ => {
-                    lefts.insert(p.col, vec![p.clone()]);
+                    lefts.insert(p.col, vec![p]);
                 }
             }
         }
@@ -227,10 +227,10 @@ impl Plot {
         for p in right_sides {
             match rights.get_mut(&p.col) {
                 Some(existing) => {
-                    existing.push(p.clone());
+                    existing.push(p);
                 }
                 _ => {
-                    rights.insert(p.col, vec![p.clone()]);
+                    rights.insert(p.col, vec![p]);
                 }
             }
         }
@@ -238,7 +238,7 @@ impl Plot {
         let mut vs = 0;
         let mut v_gaps = 0;
         for (_k, mut v) in lefts {
-            v.sort_by(|a, b| a.row.cmp(&b.row));
+            v.sort_by_key(|a| a.row);
             vs += 1;
             for (top, bottom) in v.iter().tuple_windows() {
                 if &top.down() != bottom {
@@ -247,7 +247,7 @@ impl Plot {
             }
         }
         for (_k, mut v) in rights {
-            v.sort_by(|a, b| a.row.cmp(&b.row));
+            v.sort_by_key(|a| a.row);
             vs += 1;
             for (top, bottom) in v.iter().tuple_windows() {
                 if &top.down() != bottom {
@@ -294,7 +294,7 @@ fn flood_fill(
         return;
     }
 
-    seen.insert(pos.clone());
+    seen.insert(*pos);
 
     if pos.col > 0 {
         let left_pos = pos.left();

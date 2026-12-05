@@ -84,7 +84,7 @@ fn astar(grid: &Grid, start: (i64, i64), end: (i64, i64)) -> i64 {
                 if let Some(x) = path_node {
                     let cost = grid.0[x.0 as usize][x.1 as usize];
                     sum += cost;
-                    path_node = came_from.get(&x).map(|item| *item);
+                    path_node = came_from.get(&x).copied();
                 } else {
                     return sum - grid.0[start.0 as usize][start.1 as usize];
                 }
@@ -122,7 +122,7 @@ fn astar(grid: &Grid, start: (i64, i64), end: (i64, i64)) -> i64 {
         }
     }
 
-    return -1;
+    -1
 }
 
 struct Grid(Vec<Vec<i64>>, usize, usize);

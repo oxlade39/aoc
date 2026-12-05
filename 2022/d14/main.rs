@@ -105,7 +105,7 @@ fn part2(input: &str) -> usize {
         start: (i64::MIN, cave.max_depth + 2).into(),
         end: (i64::MAX, cave.max_depth + 2).into(),
     });
-    cave.max_depth = cave.max_depth + 2;
+    cave.max_depth += 2;
 
     let mut count = 0;
     loop {

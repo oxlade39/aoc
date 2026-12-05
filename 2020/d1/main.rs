@@ -9,7 +9,7 @@ fn main() {
     println!("part2: {}", part2(input));
     println!(
         "{:.2}ms",
-        (now.elapsed().subsec_nanos() as f32) / 1_000_000 as f32
+        (now.elapsed().subsec_nanos() as f32) / 1_000_000_f32
     );
 }
 
@@ -18,14 +18,10 @@ fn part1(txt: &str) -> i32 {
     let expenses = txt
         .trim()
         .lines()
-        .map(|l| l.parse::<i32>().expect(&format!("integer but was '{l}'")))
+        .map(|l| l.parse::<i32>().unwrap_or_else(|_| panic!("integer but was '{l}'")))
         .collect_vec();
 
-    if let Some(i) = find_pair(target, &expenses) {
-        i
-    } else {
-        0
-    }
+    find_pair(target, &expenses).unwrap_or_default()
 }
 
 fn part2(txt: &str) -> i32 {
@@ -33,7 +29,7 @@ fn part2(txt: &str) -> i32 {
     let expenses = txt
         .trim()
         .lines()
-        .map(|l| l.parse::<i32>().expect(&format!("integer but was '{l}'")))
+        .map(|l| l.parse::<i32>().unwrap_or_else(|_| panic!("integer but was '{l}'")))
         .filter(|i| *i < target)
         .collect_vec();
 
@@ -48,7 +44,7 @@ fn part2(txt: &str) -> i32 {
 }
 
 fn find_pair(target: i32, within: &Vec<i32>) -> Option<i32> {
-    let filtered = within.into_iter().filter(|i| **i < target).collect_vec();
+    let filtered = within.iter().filter(|i| **i < target).collect_vec();
 
     for i in filtered.iter() {
         let remainder = target - *i;

@@ -73,7 +73,7 @@ impl Debug for WireMask {
 }
 
 fn mask(i: usize, len: usize) -> u16 {
-    1 << len - 1 - i
+    1 << (len - 1 - i)
 }
 
 impl Indicator {
@@ -170,7 +170,7 @@ impl FromStr for Joltage {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let nums: Vec<usize> = s[1..(s.len() - 1)]
             .split(",")
-            .map(|n| n.parse().expect(&format!("integers: {:?}", s)))
+            .map(|n| n.parse().unwrap_or_else(|_| panic!("integers: {:?}", s)))
             .collect();
         Ok(Joltage(nums))
     }
@@ -207,8 +207,8 @@ impl Machine {
                     len: lights.len,
                 };
                 let end = combo.iter().fold(all_off, |accum, next| {
-                    let n = accum.apply(next);
-                    n
+                    
+                    accum.apply(next)
                 });
                 if end == *lights {
                     return i;

@@ -70,18 +70,17 @@ fn parse(s: &str) -> Vec<Instruction> {
 fn parse_internal(s: &str, max: Option<usize>, instructions: &mut Vec<Instruction>) -> usize {
     let mut position = 0;
 
-    let mut remaining = max.clone();
+    let mut remaining = max;
 
     loop {
         if position + 6 > s.len() {
             break;
         }
 
-        if let Some(remaining) = remaining {
-            if remaining == 0 {
+        if let Some(remaining) = remaining
+            && remaining == 0 {
                 return position;
             }
-        }
         remaining = remaining.map(|i| i - 1);
 
         let v = bin_to_i16(&s[position..position + 3]);
@@ -170,26 +169,26 @@ impl Instruction {
             Instruction::Literal(_, items) => {
                 let mut accum = String::new();
                 for s in items {
-                    accum.push_str(&s);
+                    accum.push_str(s);
                 }
                 bin_to_i64(&accum)
             }
             Instruction::Operator(_, InstructionType::EqualTo, items) => {
-                if &items[0].calc() == &items[1].calc() {
+                if items[0].calc() == items[1].calc() {
                     1
                 } else {
                     0
                 }
             }
             Instruction::Operator(_, InstructionType::GreaterThan, items) => {
-                if &items[0].calc() > &items[1].calc() {
+                if items[0].calc() > items[1].calc() {
                     1
                 } else {
                     0
                 }
             }
             Instruction::Operator(_, InstructionType::LessThan, items) => {
-                if &items[0].calc() < &items[1].calc() {
+                if items[0].calc() < items[1].calc() {
                     1
                 } else {
                     0

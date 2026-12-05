@@ -95,7 +95,7 @@ fn accessible(g: &Grid<Tile>) -> HashSet<GridPosition> {
             if tile == &Tile::Space {
                 continue;
             }
-            let neighbours = paper_neighbours(&g, pos);
+            let neighbours = paper_neighbours(g, pos);
             if neighbours.len() < 4 {
                 accessible.insert(pos);
             }

@@ -110,7 +110,7 @@ impl Neighbours<Vector> for TouchingNeighbours<'_> {
                 if y == max_y {
                     let prospective_points = [
                         Point { x: x - 1, y: y + 1 },
-                        Point { x: x, y: y + 1 },
+                        Point { x, y: y + 1 },
                         Point { x: x + 1, y: y + 1 },
                     ];
                     for p in prospective_points {
