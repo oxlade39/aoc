@@ -72,6 +72,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc2026"
+version = "0.1.0"
+dependencies = [
+ "aoclib",
+ "hashbrown",
+ "itertools",
+ "rayon",
+ "regex",
+]
+
+[[package]]
 name = "aoclib"
 version = "0.1.0"
 dependencies = [
