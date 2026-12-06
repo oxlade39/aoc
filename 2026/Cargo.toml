@@ -15,3 +15,8 @@ rayon = "1.11.0"
 [[bin]]
 name = "d1"
 path = "d1/main.rs"
+
+
+[[bin]]
+name = "d2"
+path = "d2/main.rs"
