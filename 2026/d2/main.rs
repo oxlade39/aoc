@@ -26,10 +26,27 @@ fn part1(txt: &str) -> usize {
     result
 }
 
-fn part2(txt: &str) -> i64 {
-    0
+fn part2(txt: &str) -> usize {
+    let mut current = Colour::Red;
+    let mut tot = 0;
+    let all = txt.chars().map(|c| Colour::from_char(c).unwrap()).collect_vec();
+    
+    let mut remaining = all.clone();
+
+    while !remaining.is_empty() {
+        remaining = remaining
+            .iter()
+            .sorted_by(|a, b| current.distance(a).cmp(&current.distance(b)))
+            .cloned()
+            .collect_vec();
+        let n = remaining.pop().expect("guarded by is_empty");
+        tot += current.distance(&n);
+        current = n;
+    }
+    tot
 }
 
+#[derive(Debug, Clone, Copy)]
 enum Colour {
     // red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
     Red,
@@ -109,14 +126,20 @@ mod tests {
     }
 
     #[test]
+    fn test_input_pt2_example() {
+        assert_eq!(32, part2("rybryb"));
+    }
+
+    #[test]
     fn test_input_pt2() {
-        let test_input = include_str!("input.test.txt");
-        assert_eq!(0, part2(test_input));
+        assert_eq!(33, part2("vrvbvg"));
+        assert_eq!(55, part2("groovyyoyo"));
+        assert_eq!(103, part2("roygbvroygbvroygbv"));
     }
 
     #[test]
     fn input_pt2() {
         let test_input = include_str!("input.txt");
-        assert_eq!(0, part2(test_input));
+        assert_eq!(6427, part2(test_input));
     }
 }
