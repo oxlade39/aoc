@@ -22,10 +22,7 @@ fn part1(txt: &str) -> usize {
 }
 
 fn part2(txt: &str) -> usize {
-    let all: Barcode = txt.lines()
-        .join("")
-        .parse()
-        .unwrap();
+    let all: Barcode = txt.lines().join("").parse().unwrap();
 
     all.count_repeat()
 }
@@ -74,12 +71,10 @@ impl Barcode {
             for to_set in 0..i {
                 to_match[to_set] = match self.0[to_set] {
                     Color::Unknown => None,
-                    known => Some(known)
+                    known => Some(known),
                 }
             }
-            // println!("[{i}] - to_match: {:?}", to_match);
-
-            for j in i..self.0.len() {                
+            for j in i..self.0.len() {
                 let left_idx = j.rem_euclid(i);
                 let right = self.0[j];
 
@@ -88,11 +83,12 @@ impl Barcode {
                 }
 
                 match to_match[left_idx] {
-                    Some(item) => if item != right {
-                        all_match = false;
-                        // println!("[{i}] - {:?} != {:?} @ {j} / {left_idx}", item, right);
-                        break;
-                    },
+                    Some(item) => {
+                        if item != right {
+                            all_match = false;
+                            break;
+                        }
+                    }
                     None => {
                         to_match[left_idx] = Some(right);
                     }
