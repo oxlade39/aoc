@@ -2,6 +2,7 @@ use core::str;
 use std::{str::FromStr, time::Instant};
 
 use aoclib::timing;
+use itertools::Itertools;
 
 fn main() {
     let input = include_str!("input.txt");
@@ -20,8 +21,13 @@ fn part1(txt: &str) -> usize {
         .sum()
 }
 
-fn part2(txt: &str) -> i64 {
-    0
+fn part2(txt: &str) -> usize {
+    let all: Barcode = txt.lines()
+        .join("")
+        .parse()
+        .unwrap();
+
+    all.count_repeat()
 }
 
 #[derive(Debug, PartialEq, Eq, Hash, Clone, Copy)]
@@ -60,84 +66,45 @@ impl FromStr for Barcode {
 
 impl Barcode {
     fn count_repeat(&self) -> usize {
-        let mut left = vec![];
-        count_repeat_from(&mut left, &self.0[..])
-    }
-}
+        for i in 1..self.0.len() {
+            let mut all_match = true;
+            let mut to_match: Vec<Option<Color>> = vec![None; i];
 
-fn count_repeat_from(left: &mut Vec<Color>, right: &[Color]) -> usize {
-    if right.is_empty() {
-        return left.len();
-    }
+            // initialise all left items
+            for to_set in 0..i {
+                to_match[to_set] = match self.0[to_set] {
+                    Color::Unknown => None,
+                    known => Some(known)
+                }
+            }
+            // println!("[{i}] - to_match: {:?}", to_match);
 
-    if test_repeat_n(&left[..], &right) {
-        return left.len();
-    }
+            for j in i..self.0.len() {                
+                let left_idx = j.rem_euclid(i);
+                let right = self.0[j];
 
-    let next = &right[0];
-    match next {
-        Color::Unknown => {
-            left.push(Color::Blue);
-            let b = count_repeat_from(left, &right[1..]);
-            left.pop();
-            left.push(Color::Green);
-            let g = count_repeat_from(left, &right[1..]);
-            left.pop();
-            left.push(Color::Orange);
-            let o = count_repeat_from(left, &right[1..]);
-            left.pop();
-            left.push(Color::Red);
-            let r = count_repeat_from(left, &right[1..]);
-            left.pop();
-            left.push(Color::Violet);
-            let v = count_repeat_from(left, &right[1..]);
-            left.pop();
-            left.push(Color::Yellow);
-            let y = count_repeat_from(left, &right[1..]);
-            left.pop();
+                if right == Color::Unknown {
+                    continue;
+                }
 
-            b.min(g).min(o).min(r).min(v).min(y)
+                match to_match[left_idx] {
+                    Some(item) => if item != right {
+                        all_match = false;
+                        // println!("[{i}] - {:?} != {:?} @ {j} / {left_idx}", item, right);
+                        break;
+                    },
+                    None => {
+                        to_match[left_idx] = Some(right);
+                    }
+                }
+            }
+            if all_match {
+                return i;
+            }
         }
-        standard => {
-            left.push(*standard);
-            let c = count_repeat_from(left, &right[1..]);
-            left.pop();
-            c
-        }
-    }
-}
 
-fn test_repeat_n(repeat: &[Color], remainder: &[Color]) -> bool {
-    if repeat.is_empty() {
-        return false;
+        self.0.len()
     }
-
-    if remainder.is_empty() {
-        return true;
-    }
-
-    let end_idx = remainder.len().min(repeat.len());
-    let to_test = &remainder[0..end_idx];
-
-    if sub(&repeat[0..to_test.len()], to_test) {
-        test_repeat_n(repeat, &remainder[to_test.len()..])
-    } else {
-        false
-    }
-}
-
-fn sub(left: &[Color], right: &[Color]) -> bool {
-    for i in 0..(left.len().min(right.len())) {
-        let l = left[i];
-        let r = right[i];
-        if l == Color::Unknown || r == Color::Unknown {
-            continue;
-        }
-        if l != r {
-            return false;
-        }
-    }
-    true
 }
 
 #[cfg(test)]
@@ -145,28 +112,11 @@ mod tests {
     use crate::*;
 
     #[test]
-    fn test_test_repeat_n() {
-        let b = vec![Color::Red, Color::Green, Color::Red, Color::Green];
-        assert_eq!(true, test_repeat_n(&b[0..2], &b[2..]));
-        assert_eq!(false, test_repeat_n(&b[0..1], &b[1..]));
-        assert_eq!(false, test_repeat_n(&b[0..3], &b[3..]));
-    }
-
-    #[test]
-    fn test_test_repeat_early_termination() {
-        let b = vec![Color::Red, Color::Green, Color::Red];
-        assert_eq!(true, test_repeat_n(&b[0..2], &b[2..]));
-    }
-
-    #[test]
     fn test_input_pt1_a() {
         let test_input: Barcode = "rgbrgbrgbr".parse().unwrap();
         assert_eq!(3, test_input.count_repeat());
         let test_input: Barcode = "?rv".parse().unwrap();
         assert_eq!(2, test_input.count_repeat());
-
-        let b: Barcode = "ovyvoovy".parse().unwrap();
-        assert_eq!(true, test_repeat_n(&b.0[0..5], &b.0[5..]));
         let test_input: Barcode = "o??v???y".parse().unwrap();
         assert_eq!(5, test_input.count_repeat());
     }
@@ -186,12 +136,12 @@ mod tests {
     #[test]
     fn test_input_pt2() {
         let test_input = include_str!("input.test.txt");
-        assert_eq!(0, part2(test_input));
+        assert_eq!(29, part2(test_input));
     }
 
     #[test]
     fn input_pt2() {
         let test_input = include_str!("input.txt");
-        assert_eq!(0, part2(test_input));
+        assert_eq!(1813, part2(test_input));
     }
 }
