@@ -21,11 +21,7 @@ fn part1(txt: &str) -> usize {
     for x in 0..b.len() {
         for y in 0..b.len() {
             for z in 0..b.len() {
-                items.insert(Microwave::calculate(&vec![
-                    b[x],
-                    b[y],
-                    b[z]
-                ]));
+                items.insert(Microwave::calculate(&vec![b[x], b[y], b[z]]));
             }
         }
     }
@@ -33,8 +29,35 @@ fn part1(txt: &str) -> usize {
     items.iter().sum()
 }
 
-fn part2(txt: &str) -> i64 {
-    0
+fn part2(txt: &str) -> usize {
+    let Microwave(b) = txt.parse().unwrap();
+    let mut numbers: HashSet<usize> = b
+        .iter()
+        .cloned()
+        .filter_map(|item| match item {
+            Button::Number(n) => Some(n),
+            _ => None,
+        })
+        .collect();
+
+    let mut new = true;
+    while new {
+        new = false;
+        let mut new_numbers = HashSet::new();
+        for n in &numbers {
+            for button in &b {
+                let next = button.apply(*n);
+                if next <= 9999 {
+                    new_numbers.insert(next);
+                }
+            }
+        }
+        for n in new_numbers {
+            new |= numbers.insert(n);
+        }
+    }
+
+    numbers.iter().sum()
 }
 
 #[derive(Debug, Clone, Copy, Hash, PartialEq, Eq)]
@@ -44,7 +67,7 @@ enum Button {
     Divide(usize),
     Replace(usize, usize),
     Octal,
-    Backspace
+    Backspace,
 }
 
 impl Button {
@@ -56,10 +79,13 @@ impl Button {
                 } else {
                     n * 10 + right
                 }
-            },
+            }
             Button::Times(right) => n * right,
             Button::Divide(right) => n / right,
-            Button::Replace(from, to) => format!("{n}").replace(&format!("{from}"), &format!("{to}")).parse().unwrap(),
+            Button::Replace(from, to) => format!("{n}")
+                .replace(&format!("{from}"), &format!("{to}"))
+                .parse()
+                .unwrap(),
             Button::Octal => {
                 let mut octal = vec![];
                 let mut o = n.div_euclid(8);
@@ -80,7 +106,7 @@ impl Button {
                 }
 
                 octal_val
-            },
+            }
             Button::Backspace => n.div_euclid(10),
         }
     }
@@ -92,17 +118,18 @@ impl FromStr for Microwave {
     type Err = String;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let buttons: Vec<Button> = s.split(" ")
-            .map(|b| {
-                match b {
-                    "[oct]" => Button::Octal,
-                    "[bksp]" => Button::Backspace,
-                    other if &other[1..2] == "*" => Button::Times(other[2..3].parse().unwrap()),
-                    other if &other[1..2] == "/" => Button::Divide(other[2..3].parse().unwrap()),
-                    other if other.len() == 3 => Button::Number(other[1..2].parse().unwrap()),
-                    other if &other[2..4] == "->" => Button::Replace(other[1..2].parse().unwrap(), other[4..5].parse().unwrap()),
-                    other => panic!("unexecpect [{}]", other)
+        let buttons: Vec<Button> = s
+            .split(" ")
+            .map(|b| match b {
+                "[oct]" => Button::Octal,
+                "[bksp]" => Button::Backspace,
+                other if &other[1..2] == "*" => Button::Times(other[2..3].parse().unwrap()),
+                other if &other[1..2] == "/" => Button::Divide(other[2..3].parse().unwrap()),
+                other if other.len() == 3 => Button::Number(other[1..2].parse().unwrap()),
+                other if &other[2..4] == "->" => {
+                    Button::Replace(other[1..2].parse().unwrap(), other[4..5].parse().unwrap())
                 }
+                other => panic!("unexecpect [{}]", other),
             })
             .collect();
 
@@ -121,21 +148,24 @@ impl Microwave {
 }
 
 #[cfg(test)]
-mod tests {    
+mod tests {
     use crate::*;
 
     #[test]
     fn test_parse() {
         let txt = "[9] [*9] [/2] [1->9] [oct] [bksp]";
         let Microwave(b) = txt.parse().unwrap();
-        assert_eq!(b, vec![
-            Button::Number(9),
-            Button::Times(9),
-            Button::Divide(2),
-            Button::Replace(1, 9),
-            Button::Octal,
-            Button::Backspace
-        ]);
+        assert_eq!(
+            b,
+            vec![
+                Button::Number(9),
+                Button::Times(9),
+                Button::Divide(2),
+                Button::Replace(1, 9),
+                Button::Octal,
+                Button::Backspace
+            ]
+        );
     }
 
     #[test]
@@ -172,6 +202,6 @@ mod tests {
     #[test]
     fn input_pt2() {
         let test_input = include_str!("input.txt");
-        assert_eq!(0, part2(test_input));
+        assert_eq!(41879145, part2(test_input));
     }
 }
